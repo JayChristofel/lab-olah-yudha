@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
+/* PSOIW Floating — token dari Stitch "PSOIW Dashboard — Design System" (ui-ux-design.md §3) */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f4f6fb;
+  --surface: #ffffff;
+  --nested: #eef1f7;
+  --ink: #0f172a;
+  --muted: #556072;
+  --outline: #7c8699;
+  --primary: #4352d0;
+  --on-primary: #ffffff;
+  --primary-soft: #e9ecff;
+  --on-primary-soft: #2534b5;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --warning: #a15c07;
+  --warning-soft: #fef3c7;
+  --danger: #c81e1e;
+  --danger-soft: #fef2f2;
+  --info: #0369a1;
+  --info-soft: #e6f6ff;
+  --eval: #7e22ce;
+  --eval-soft: #f3e8ff;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(15, 23, 42, 0.04);
+  --glow-a: rgba(233, 236, 255, 0.6);
+  --glow-b: rgba(230, 246, 255, 0.6);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-float: 0 4px 24px rgba(15, 23, 42, 0.08);
+  --shadow-deep: 0 12px 36px rgba(15, 23, 42, 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0a0f1c;
+  --surface: #161e30;
+  --nested: #1e2840;
+  --ink: #e6eaf2;
+  --muted: #9aa4b8;
+  --outline: #6b7894;
+  --primary: #8b9bff;
+  --on-primary: #0a0f1c;
+  --primary-soft: rgba(139, 155, 255, 0.16);
+  --on-primary-soft: #c7cfff;
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.14);
+  --eval: #c4a1ff;
+  --eval-soft: rgba(196, 161, 255, 0.16);
+  --glass: rgba(22, 30, 48, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glow-a: rgba(67, 82, 208, 0.1);
+  --glow-b: rgba(14, 165, 164, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-deep: 0 16px 48px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-nested: var(--nested);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-outline: var(--outline);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary-soft: var(--on-primary-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-eval: var(--eval);
+  --color-eval-soft: var(--eval-soft);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-nested: 14px;
+  --radius-card: 20px;
+  --radius-shell: 24px;
+
+  --text-display: 40px;
+  --text-display--line-height: 48px;
+  --text-display--letter-spacing: -0.5px;
+  --text-h1: 24px;
+  --text-h1--line-height: 32px;
+  --text-h1--letter-spacing: -0.25px;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-table: 13px;
+  --text-table--line-height: 18px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-tiny: 11px;
+  --text-tiny--line-height: 14px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-deep: var(--shadow-deep);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kanvas: dua cahaya radial lembut di sudut berlawanan */
+.canvas-glow {
+  background:
+    radial-gradient(720px 720px at 0% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(720px 720px at 100% 100%, var(--glow-b), transparent 70%);
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: var(--shadow-float), inset 0 0 0 1px var(--glass-line);
+  }
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .nested {
+    background: var(--nested);
+    border-radius: var(--radius-nested);
+  }
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
 }
