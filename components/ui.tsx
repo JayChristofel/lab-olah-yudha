@@ -29,9 +29,9 @@ export function Card({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cx("card flex flex-col gap-3 p-5", className)}>
+    <section className={cx("card flex min-w-0 flex-col gap-3 p-4 sm:p-5", className)}>
       {(title || action) && (
-        <header className="flex items-center justify-between gap-3">
+        <header className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2">
           {title && <h2 className="font-display text-h3 font-bold text-ink">{title}</h2>}
           {action}
         </header>
@@ -114,7 +114,7 @@ export function GroupChip({ id, active }: { id: string; active?: boolean }) {
 }
 
 /* Status selalu ikon + teks; peta memakai pola (lihat PatternDefsInline) */
-const provinceMeta: Record<ProvinceState, { label: string; tone: Tone; icon: LucideIcon; fill: string; stroke: string }> = {
+export const provinceMeta: Record<ProvinceState, { label: string; tone: Tone; icon: LucideIcon; fill: string; stroke: string }> = {
   NORMAL: { label: "Normal", tone: "success", icon: CheckCircle2, fill: "var(--success-soft)", stroke: "var(--success)" },
   TERTEKAN: { label: "Tertekan", tone: "warning", icon: AlertTriangle, fill: "url(#pat-tertekan)", stroke: "var(--warning)" },
   KRITIS: { label: "Kritis", tone: "danger", icon: OctagonAlert, fill: "url(#pat-kritis)", stroke: "var(--danger)" },
@@ -153,8 +153,8 @@ export function Button({
     <button
       type="button"
       className={cx(
-        "focus-ring inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-button text-label font-semibold transition-colors duration-[120ms] disabled:cursor-not-allowed disabled:opacity-50",
-        size === "md" ? "min-h-11 px-4" : "min-h-8 px-3",
+        "focus-ring press inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-button text-label font-semibold transition-colors duration-[120ms] disabled:cursor-not-allowed disabled:opacity-50",
+        size === "md" ? "min-h-11 px-4" : "min-h-8 px-3 pointer-coarse:min-h-11",
         btnClass[variant],
         className,
       )}
@@ -242,7 +242,7 @@ export function Bar({ value, max = 100, tone = "primary", className }: { value: 
   };
   return (
     <div className={cx("h-1.5 overflow-hidden rounded-full bg-nested", className)}>
-      <div className={cx("h-full rounded-full", color[tone])} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} />
+      <div className={cx("bar-fill h-full rounded-full", color[tone])} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} />
     </div>
   );
 }
@@ -264,6 +264,8 @@ export function Ring({ value, size = 28, stroke = 3.5, label = true }: { value: 
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={`${(value / 100) * c} ${c}`}
+          className="ring-arc"
+          style={{ ["--len" as string]: (value / 100) * c }}
         />
       </svg>
       {label && <span className="text-label font-medium text-ink">{value}%</span>}
@@ -293,7 +295,7 @@ export function IndexGauge({ value, band, size = 150 }: { value: number; band: s
         <path d={arc(0, 39)} fill="none" stroke="var(--success-soft)" strokeWidth="12" strokeLinecap="round" />
         <path d={arc(40, 69)} fill="none" stroke="var(--warning-soft)" strokeWidth="12" />
         <path d={arc(70, 100)} fill="none" stroke="var(--danger-soft)" strokeWidth="12" strokeLinecap="round" />
-        <path d={arc(0, value)} fill="none" stroke={tone} strokeWidth="12" strokeLinecap="round" />
+        <path d={arc(0, Math.max(0.5, value))} fill="none" stroke={tone} strokeWidth="12" strokeLinecap="round" pathLength={100} strokeDasharray="100 100" className="ring-arc" style={{ ["--len" as string]: 100 }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center pt-2">
         <span className="font-display leading-none font-bold text-ink" style={{ fontSize: size * 0.24 }}>{value}</span>

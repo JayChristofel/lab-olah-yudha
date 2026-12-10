@@ -198,3 +198,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# worker MapLibre — disalin otomatis oleh scripts/copy-maplibre-worker.mjs (postinstall)
+/public/maplibre/

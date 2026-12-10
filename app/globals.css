@@ -32,6 +32,8 @@
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
   --shadow-float: 0 4px 24px rgba(15, 23, 42, 0.08);
   --shadow-deep: 0 12px 36px rgba(15, 23, 42, 0.14);
+  --header-h: 3.5rem;
+  --header-total: calc(var(--header-h) + env(safe-area-inset-top, 0px));
   color-scheme: light;
 }
 
@@ -170,4 +172,117 @@ body {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
   }
+}
+
+/* ───────── Gerak (ui-ux-design: tenang, 120–400 ms, hormati reduced-motion) ───────── */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: var(--len, 100); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* Masuk bertahap: anak langsung dari .stagger naik satu per satu */
+.stagger > * {
+  animation: rise 520ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(7) { animation-delay: 360ms; }
+.stagger > *:nth-child(n + 8) { animation-delay: 400ms; }
+
+.bar-fill {
+  transform-origin: left center;
+  animation: grow-x 900ms cubic-bezier(0.2, 0, 0, 1) 200ms both;
+  transition: width 500ms cubic-bezier(0.2, 0, 0, 1);
+}
+.ring-arc {
+  animation: draw 1000ms cubic-bezier(0.2, 0, 0, 1) 200ms both;
+  transition: stroke-dasharray 500ms cubic-bezier(0.2, 0, 0, 1), stroke 300ms;
+}
+.fade-in { animation: fade 400ms ease-out both; }
+.page-enter { animation: rise 320ms cubic-bezier(0.2, 0, 0, 1) both; }
+.live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* Kartu interaktif terangkat halus saat hover/fokus */
+.card-hover {
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms;
+}
+.card-hover:hover,
+.card-hover:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+.press { transition: transform 120ms ease-out; }
+.press:active { transform: scale(0.97); }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--nested) 25%, color-mix(in oklab, var(--nested) 60%, var(--surface)) 50%, var(--nested) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Kontrol MapLibre selaras tema */
+.maplibregl-ctrl-group {
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-float) !important;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  border-radius: 8px 0 0 0;
+}
+.maplibregl-popup-content {
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  background: var(--surface) !important;
+  color: var(--ink);
+  box-shadow: var(--shadow-deep) !important;
+  font-family: var(--font-sans);
+}
+.maplibregl-popup-tip { display: none; }
+
+/* ───────── Responsif (mobile-first) ───────── */
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 4rem;
+  }
+}
+
+/* iOS memperbesar halaman bila huruf isian < 16px */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

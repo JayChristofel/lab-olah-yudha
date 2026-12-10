@@ -217,3 +217,49 @@ export function scoreCategory(total: number) {
 
 export const fmt = (n: number, digits = 1) =>
   n.toLocaleString("id-ID", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+export type ProvinceLayer = (typeof provinceLayers)[number];
+
+/** Status + indikator fiktif per lapisan peta (berubah saat tab diklik) */
+export const provinceLayerData: Record<ProvinceLayer, Record<string, { state: ProvinceState; indicator: string }>> = {
+  Kesehatan: {
+    pbd: { state: "TERTEKAN", indicator: "Stok obat 9 hari" },
+    pb: { state: "NORMAL", indicator: "Stok obat 21 hari" },
+    pt: { state: "TERTEKAN", indicator: "Antrean puskesmas +40%" },
+    p: { state: "KRITIS", indicator: "Stok obat 4 hari" },
+    pp: { state: "NORMAL", indicator: "Tenaga kesehatan 92%" },
+    ps: { state: "NORMAL", indicator: "Stok obat 18 hari" },
+  },
+  Pangan: {
+    pbd: { state: "NORMAL", indicator: "Harga beras +3%" },
+    pb: { state: "NORMAL", indicator: "Harga beras +2%" },
+    pt: { state: "KRITIS", indicator: "Harga beras +31%" },
+    p: { state: "TERTEKAN", indicator: "Harga beras +14%" },
+    pp: { state: "TERTEKAN", indicator: "Pasokan terhambat 3 hari" },
+    ps: { state: "NORMAL", indicator: "Lumbung pangan 88%" },
+  },
+  Konektivitas: {
+    pbd: { state: "NORMAL", indicator: "Jaringan 97% aktif" },
+    pb: { state: "TERTEKAN", indicator: "2 ruas jalan terputus" },
+    pt: { state: "TERTEKAN", indicator: "Bandara perintis tutup 1" },
+    p: { state: "TERTEKAN", indicator: "Jaringan 71% aktif" },
+    pp: { state: "KRITIS", indicator: "Akses udara saja" },
+    ps: { state: "NORMAL", indicator: "Pelabuhan normal" },
+  },
+  Pendidikan: {
+    pbd: { state: "NORMAL", indicator: "Sekolah buka 98%" },
+    pb: { state: "NORMAL", indicator: "Sekolah buka 96%" },
+    pt: { state: "TERTEKAN", indicator: "Sekolah buka 74%" },
+    p: { state: "TERTEKAN", indicator: "Sekolah buka 69%" },
+    pp: { state: "TANPA_DATA", indicator: "Belum ada laporan" },
+    ps: { state: "NORMAL", indicator: "Sekolah buka 95%" },
+  },
+  Informasi: {
+    pbd: { state: "TERTEKAN", indicator: "Hoaks terdeteksi 12" },
+    pb: { state: "NORMAL", indicator: "Hoaks terdeteksi 3" },
+    pt: { state: "KRITIS", indicator: "Hoaks terdeteksi 41" },
+    p: { state: "KRITIS", indicator: "Hoaks terdeteksi 37" },
+    pp: { state: "TERTEKAN", indicator: "Hoaks terdeteksi 9" },
+    ps: { state: "NORMAL", indicator: "Hoaks terdeteksi 2" },
+  },
+};
